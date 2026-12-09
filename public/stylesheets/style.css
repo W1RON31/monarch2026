@@ -1,8 +1,122 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  --monarch-bg-dark: #14100c;
+  --monarch-bg-mid: #231a12;
+  --monarch-gold: #e2b84b;
+  --monarch-gold-soft: rgba(226, 184, 75, 0.35);
+  --monarch-parchment: #f5efe2;
+  --monarch-ink: #1e1812;
 }
 
-a {
-  color: #00B7FF;
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.18rem;
+  line-height: 1.55;
+  background-color: var(--monarch-parchment);
+  color: var(--monarch-ink);
+  min-height: 100vh;
+}
+
+/* Основная шапка сайта в стиле средневекового двора */
+.monarch-navbar {
+  background: linear-gradient(90deg, var(--monarch-bg-dark) 0%, var(--monarch-bg-mid) 50%, var(--monarch-bg-dark) 100%);
+  border-bottom: 2px solid var(--monarch-gold);
+  box-shadow: 0 6px 22px rgba(20, 16, 12, 0.28);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+/* Название проекта слева */
+.monarch-brand {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--monarch-gold) !important;
+  text-shadow: 0 1px 6px rgba(226, 184, 75, 0.25);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.monarch-brand:hover {
+  color: #ffe38e !important;
+  transform: translateY(-1px);
+}
+
+/* Небольшой подзаголовок-герб рядом с названием на широких экранах */
+.monarch-motto {
+  font-style: italic;
+  font-size: 0.98rem;
+  color: #cbb994;
+  border-left: 1px solid var(--monarch-gold-soft);
+  padding-left: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+/* Ссылки навигации на персонажей */
+.monarch-navbar .nav-link {
+  position: relative;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #ede2cc !important;
+  padding: 0.5rem 0.95rem !important;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.monarch-navbar .nav-link:hover,
+.monarch-navbar .nav-link:focus {
+  color: var(--monarch-gold) !important;
+  background-color: rgba(226, 184, 75, 0.12);
+}
+
+/* Тонкая золотая линия снизу при наведении */
+.monarch-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.95rem;
+  right: 0.95rem;
+  bottom: 0.25rem;
+  height: 1.5px;
+  background-color: var(--monarch-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+.monarch-navbar .nav-link:hover::after,
+.monarch-navbar .nav-link:focus::after {
+  transform: scaleX(1);
+}
+
+/* Кнопка раскрытия меню на мобильных экранах */
+.monarch-navbar .navbar-toggler {
+  border-color: var(--monarch-gold-soft);
+  padding: 0.35rem 0.6rem;
+}
+
+.monarch-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(226, 184, 75, 0.25);
+}
+
+.monarch-navbar .navbar-toggler-icon {
+  filter: invert(83%) sepia(34%) saturate(640%) hue-rotate(355deg) brightness(98%) contrast(92%);
+}
+
+/* Контейнер основного содержимого страницы */
+.monarch-main {
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+}
+.monarch-portrait {
+  width: 340px;
+  height: 420px;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #c59b27;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  display: block;
 }
