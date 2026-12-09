@@ -34,6 +34,7 @@ app.use(session({
   saveUninitialized: true,
   store: MongoStore.create({ mongoUrl: 'mongodb://127.0.0.1:27017/monarch2026' })
 }));
+app.use(require("./middlewares/createMenu.js"));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/monarchs', monarchsRouter);
@@ -53,6 +54,7 @@ app.use(function(err, req, res, next) {
 });
 
 module.exports = app;
+
 
 
 

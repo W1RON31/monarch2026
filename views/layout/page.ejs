@@ -28,17 +28,14 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
-            <li class="nav-item">
-              <a class="nav-link" href="/monarchs/baldwin">Балдуин</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/monarchs/elizabeth">Елизавета</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/monarchs/lancelot">Ланселот</a>
-            </li>
-          </ul>
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  <% if (typeof nav == 'object' && nav) {
+    nav.forEach(function(item) { %>
+    <li class="nav-item">
+      <a class="nav-link" href="/monarchs/<%= item.nick %>"><%= item.title %></a>
+    </li>
+  <% }) } %>
+</ul>
         </div>
       </div>
     </nav>
@@ -54,3 +51,4 @@
     ></script>
   </body>
 </html>
+
