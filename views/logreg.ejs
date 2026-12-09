@@ -15,10 +15,13 @@
         <input class="form-control" type="password" placeholder="Введите пароль" name="password" />
       </div>
     </div>
-    <div class="row">
+    <div class="row mb-3">
       <div class="col-sm-5 offset-sm-2">
         <input class="btn btn-primary" type="submit" value="Войти" />
       </div>
     </div>
+    <% if (error) { %>
+      <div class="alert alert-danger col-sm-7"><%= error %></div>
+    <% } %>
   </form>
 </div>
