@@ -1,15 +1,5 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <!-- Заголовок вкладки берём из переменной title -->
-    <title><%= title %></title>
-    <link rel="stylesheet" href="/stylesheets/style.css" />
-  </head>
-  <body>
-    <!-- Имя персонажа и его изображение -->
-    <h1><%= title %></h1>
-    <img src="<%= picture %>" alt="<%= title %>" style="max-width: 320px; border-radius: 8px;" />
-    <!-- Краткое описание персонажа -->
-    <h4>Несколько слов о нашем персонаже: <%= desc %></h4>
-  </body>
-</html>
+<% layout('layout/page') -%>
+
+<h1><%= title %></h1>
+<img src="<%= picture %>" alt="<%= title %>" style="max-width: 320px; border-radius: 8px;" />
+<h4>Несколько слов о нашем персонаже: <%= desc %></h4>

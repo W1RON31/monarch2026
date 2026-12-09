@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/">Главная</a> |
+        <a href="/baldwin">Балдуин</a> |
+        <a href="/elizabeth">Елизавета</a> |
+        <a href="/lancelot">Ланселот</a>
+      </nav>
+      <hr />
+    </header>
+
+    <main>
+      <!-- Сюда ejs-locals подставит содержимое конкретной страницы -->
+      <%- body %>
+    </main>
+
+    <footer>
+      <hr />
+      <p>Monarch 2026</p>
+    </footer>
+  </body>
+</html>
