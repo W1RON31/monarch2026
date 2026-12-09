@@ -1,9 +1,9 @@
-var express = require('express');
+﻿var express = require('express');
 var router = express.Router();
 
 // Главная страница
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+  res.cookie('greeting', 'Hi!!!').render('index', { title: 'Express' });
 });
 
 // Страница Балдуина
