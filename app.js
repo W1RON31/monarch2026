@@ -9,6 +9,7 @@ var engine = require('ejs-locals');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var monarchsRouter = require('./routes/monarchs');
 
 var app = express();
 
@@ -25,6 +26,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/monarchs', monarchsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
@@ -41,3 +43,4 @@ app.use(function(err, req, res, next) {
 });
 
 module.exports = app;
+
