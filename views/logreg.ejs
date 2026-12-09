@@ -3,6 +3,12 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-5">
       <div class="crown-panel p-4 p-md-5">
+        <% if (typeof authRequired !== 'undefined' && authRequired) { %>
+          <div class="alert alert-warning mb-4" role="alert">
+            Этот раздел доступен только зарегистрированным пользователям. Войдите или создайте аккаунт ниже, чтобы продолжить.
+          </div>
+        <% } %>
+
         <div class="text-center mb-4">
           <div class="text-uppercase small text-gold fw-semibold mb-1">Врата архива</div>
           <h1 class="h2 fw-bold mb-2">Регистрация и вход</h1>

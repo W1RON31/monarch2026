@@ -1,4 +1,5 @@
-﻿var express = require('express');
+﻿var checkAuth = require('../middlewares/checkAuth.js');
+var express = require('express');
 var router = express.Router();
 var Monarch = require('../models/monarch').Monarch;
 
@@ -8,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 /* Страница персонажа */
-router.get('/:nick', async function(req, res, next) {
+router.get('/:nick', checkAuth, async function(req, res, next) {
   try {
     var monarchs = await Monarch.find({ nick: req.params.nick });
     console.log(monarchs);
@@ -25,3 +26,4 @@ router.get('/:nick', async function(req, res, next) {
 });
 
 module.exports = router;
+
