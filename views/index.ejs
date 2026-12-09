@@ -1,10 +1,64 @@
 ﻿<% layout('./layout/page.ejs') %>
-<% if (user) { %>
-  <h1>Привет <%= user.username %></h1>
-<% } else { %>
-  <h1>Привет незалогиненный пользователь</h1>
-  <p>Войдите или зарегистрируйтесь через меню «Войти», чтобы просматривать страницы сайта.</p>
-<% } %>
-<h1><%= title %></h1>
-<p>Welcome to <%= title %></p>
-<p>Счетчик: <%= counter %></p>
+<div class="container py-4 py-md-5">
+  <section class="crown-hero p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <div class="text-uppercase small text-gold fw-semibold mb-2">Великий совет и тайные хроники</div>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <h1 class="display-4 fw-bold mb-3">Добро пожаловать в зал хроник, <%= user.username %></h1>
+          <p class="lead text-soft mb-0">
+            Перед вами — свод жизнеописаний правителей и ключевых фигур королевства. Каждая ветвь власти хранит собственные тайны, союзы и испытания, а верхний свод ведёт напрямую к досье каждого персонажа.
+          </p>
+        <% } else { %>
+          <h1 class="display-4 fw-bold mb-3">Привет, незалогиненный путник</h1>
+          <p class="lead text-soft mb-3">
+            Войдите или создайте запись в реестре через кнопку «Войти», чтобы войти в архив под своим именем и открыть полные хроники правителей королевства.
+          </p>
+          <a href="/logreg" class="btn btn-gold px-4 py-2">Войти в реестр</a>
+        <% } %>
+      </div>
+      <div class="col-lg-4">
+        <div class="crown-panel p-4">
+          <div class="small text-gold text-uppercase fw-semibold mb-2">Печать сессии</div>
+          <div class="fs-4 fw-bold mb-2"><%= title %></div>
+          <div class="small text-soft mb-1">
+            Просмотров за сессию: <strong class="text-light"><%= typeof counter !== 'undefined' && counter !== undefined ? counter : 0 %></strong>
+          </div>
+          <div class="small text-soft">
+            Статус в реестре: <strong class="text-gold"><%= (typeof user !== 'undefined' && user) ? user.username : 'Гость без печати' %></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-lg-6">
+      <div class="crown-panel p-4 p-md-5 h-100">
+        <div class="text-uppercase small text-gold fw-semibold mb-1">История короны</div>
+        <h2 class="h2 fw-bold mb-2">Эпоха борьбы за престол</h2>
+        <div class="gold-rule mb-3"></div>
+        <p class="text-soft">
+          Королевство «Monarch 2026» держится на хрупком равновесии между старой аристократией, пограничными гарнизонами и влиянием тех, кто принимает решения за закрытыми дверями тронного зала. Любой указ здесь превращается в цепь событий — от переговоров в столичных цитаделях до столкновений на дальних рубежах.
+        </p>
+        <p class="text-soft mb-0">
+          Переходя по именам в верхнем меню, вы открываете подробные главы о каждом правителе: его характер, опору при дворе, ключевые решения и след, оставленный в памяти подданных.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="crown-panel p-4 p-md-5 h-100">
+        <div class="text-uppercase small text-gold fw-semibold mb-1">Стража доступа</div>
+        <h2 class="h2 fw-bold mb-2">Как работает вход и учёт</h2>
+        <div class="gold-rule mb-3"></div>
+        <p class="text-soft">
+          Регистрация и вход объединены на странице «Войти»: при первом входе с новым именем система создаёт учётную запись и защищает пароль криптографическим хешем с индивидуальной солью, а идентификатор пользователя закрепляется за сессией.
+        </p>
+        <p class="text-soft mb-0">
+          Если же имя уже числится в базе, система сверяет введённый пароль и при ошибке удерживает вас на форме входа с понятным предупреждением.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>

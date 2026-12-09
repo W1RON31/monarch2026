@@ -1,5 +1,117 @@
 ﻿<% layout('./layout/page.ejs') %>
+<%
+  var m = (typeof monarch !== 'undefined' && monarch) ? monarch : {};
+  var mTitle = m.title || title || 'Правитель';
+  var mNick = (m.nick || '').toLowerCase();
+  var titleLower = mTitle.toLowerCase();
 
-<h1><%= title %></h1>
-<img src="<%= picture %>" alt="<%= title %>" class="monarch-portrait" />
-<h4>Несколько слов о нашем персонаже: <%= desc %></h4>
+  var rawImg = m.picture || m.pic || m.img || m.image || m.photo || m.avatar || '';
+  var imgSrc = '';
+
+  if (rawImg && typeof rawImg === 'string') {
+    var clean = rawImg.trim().replace(/\\/g, '/').replace(/^\.?\//, '');
+    if (clean.startsWith('http://') || clean.startsWith('https://')) {
+      imgSrc = clean;
+    } else if (clean.startsWith('public/')) {
+      imgSrc = '/' + clean.slice('public/'.length);
+    } else if (clean.startsWith('images/')) {
+      imgSrc = '/' + clean;
+    } else {
+      imgSrc = '/images/' + clean;
+    }
+  } else {
+    if (mNick.includes('baldwin') || mNick.includes('arthur') || titleLower.includes('балдуин') || titleLower.includes('артур')) {
+      imgSrc = '/images/arthur.png';
+    } else if (mNick.includes('elizabeth') || titleLower.includes('елизавета')) {
+      imgSrc = '/images/elizabeth.png';
+    } else if (mNick.includes('lancelot') || mNick.includes('knight') || titleLower.includes('ланселот')) {
+      imgSrc = '/images/knight.jpg';
+    }
+  }
+
+  var dbDesc = m.desc || m.description || m.text || m.about || '';
+  var roleTitle = 'Хранитель королевской печати';
+  var courtNote = 'Влияние фигуры ощущается в советах знати, дипломатических переписках и спорах о будущем границ.';
+  var legacyNote = 'Летописцы связывают этот образ с переломными решениями, когда личный выбор правителя определял судьбу целых земель.';
+
+  if (mNick.includes('baldwin') || mNick.includes('arthur') || titleLower.includes('балдуин') || titleLower.includes('артур')) {
+    roleTitle = 'Король-стратег и опора престола';
+    courtNote = 'При дворе Балдуина ценят выдержку, расчёт и умение держать дисциплину даже тогда, когда союзники колеблются. Его решения опираются на укрепление оборонительных рубежей, верность присяге и жёсткий порядок в столичных гарнизонах.';
+    legacyNote = 'В хрониках Балдуин предстаёт правителем, для которого корона — не украшение, а тяжёлая ответственность перед каждым укреплением и каждым солдатом, стоящим на страже королевства.';
+  } else if (mNick.includes('elizabeth') || titleLower.includes('елизавета')) {
+    roleTitle = 'Владычица дипломатии и дворцовых союзов';
+    courtNote = 'Там, где грубая сила заходит в тупик, Елизавета действует через тонкий расчёт, союзы домов и безупречное владение словом. Под её началом двор превращается в пространство стратегических договоров, где каждое слово имеет вес золота.';
+    legacyNote = 'Летописи хранят память о том, как прозорливость и твёрдая воля Елизаветы позволяли сохранять влияние короны даже в самые бурные годы придворных интриг.';
+  } else if (mNick.includes('lancelot') || titleLower.includes('ланселот')) {
+    roleTitle = 'Первый клинок и рыцарь чести';
+    courtNote = 'Имя Ланселота связано с кодексом рыцарской доблести, личной отвагой и острым конфликтом между долгом перед короной и собственными убеждениями. На турнирах и в походах он остаётся тем, на кого равняются младшие воины.';
+    legacyNote = 'В преданиях королевства Ланселот — символ доблести и драматических решений, где верность слову проверяется в самых сложных испытаниях.';
+  }
+%>
+
+<div class="container py-4 py-md-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <a href="/" class="btn btn-outline-warning btn-sm">← Вернуться в зал хроник</a>
+    <% if (m.nick) { %>
+      <span class="small text-soft">Запись в реестре: <code class="text-gold"><%= m.nick %></code></span>
+    <% } %>
+  </div>
+
+  <div class="crown-panel p-4 p-md-5">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-md-5 col-lg-4">
+        <div class="portrait-frame">
+          <% if (imgSrc) { %>
+            <img
+              src="<%= imgSrc %>"
+              alt="<%= mTitle %>"
+              class="portrait-img"
+              onerror="this.style.display='none'; document.getElementById('fallback-<%= m._id || 'm' %>').classList.remove('d-none');"
+            />
+            <div id="fallback-<%= m._id || 'm' %>" class="portrait-fallback d-none p-4 d-flex flex-column justify-content-center align-items-center text-center">
+              <div class="fs-1 text-gold mb-2">♕</div>
+              <div class="fw-semibold text-light"><%= mTitle %></div>
+              <div class="small text-soft mt-1">Не удалось загрузить: <%= imgSrc %></div>
+            </div>
+          <% } else { %>
+            <div class="portrait-fallback p-4 d-flex flex-column justify-content-center align-items-center text-center">
+              <div class="fs-1 text-gold mb-2">♕</div>
+              <div class="fw-semibold text-light"><%= mTitle %></div>
+              <div class="small text-soft mt-1">Портрет в архиве не прикреплён</div>
+            </div>
+          <% } %>
+        </div>
+
+        <div class="mt-3 p-3 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2);">
+          <div class="small text-gold text-uppercase fw-semibold">Титул и роль</div>
+          <div class="text-light fw-medium mt-1"><%= roleTitle %></div>
+        </div>
+      </div>
+
+      <div class="col-md-7 col-lg-8">
+        <div class="text-uppercase small text-gold fw-semibold mb-1">Хроника королевства «Monarch 2026»</div>
+        <h1 class="display-4 fw-bold mb-2"><%= mTitle %></h1>
+        <div class="gold-rule mb-4"></div>
+
+        <% if (dbDesc) { %>
+          <div class="p-4 rounded-3 mb-4" style="background: rgba(212,175,55,0.06); border-left: 3px solid var(--gold-primary);">
+            <div class="small text-gold text-uppercase fw-semibold mb-1">Подлинная запись из архива</div>
+            <p class="fs-5 text-light mb-0" style="white-space: pre-line;"><%= dbDesc %></p>
+          </div>
+        <% } %>
+
+        <h2 class="h3 fw-bold text-gold mb-2">Влияние при дворе и судьба эпохи</h2>
+        <p class="text-soft"><%= courtNote %></p>
+        <p class="text-soft">
+          В жизни королевства ни одно решение не проходит бесследно: указы, союзы и личные выборы правителей сплетаются в единую ткань событий, где за каждым троном стоит сеть преданных сторонников, тайных недоброжелателей и свидетелей эпохи.
+        </p>
+
+        <h2 class="h3 fw-bold text-gold mt-4 mb-2">Наследие в летописях</h2>
+        <p class="text-soft"><%= legacyNote %></p>
+        <p class="text-soft mb-0">
+          Даже когда меняются времена и расстановка сил в совете, история правителя остаётся частью большого повествования о власти, долге и цене, которую приходится платить за удержание короны.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
